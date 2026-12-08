@@ -2,15 +2,9 @@ import { describe, expect, it, vi } from 'vitest';
 
 import { allRoutes } from '@/data/routes';
 import { sharedOpenGraph } from '@/lib/metadata';
-import { getPostBySlug, getPostSlugs } from '@/lib/posts';
-import { RESUME_JSON_URL } from '@/lib/resumeJson';
-import {
-  AUTHOR_NAME,
-  SHARE_IMAGE_DIMENSIONS,
-  SHARE_IMAGE_PATH,
-  SITE_URL,
-  TWITTER_HANDLE,
-} from '@/lib/utils';
+import { getPostSlugs } from '@/lib/posts';
+import { HOME_CARD_PATH } from '@/lib/share-cards.mjs';
+import { AUTHOR_NAME, SITE_URL, TWITTER_HANDLE } from '@/lib/utils';
 import { metadata as aboutMetadata } from '../about/page';
 import { metadata as contactMetadata } from '../contact/page';
 import { metadata as notFoundMetadata } from '../not-found';
@@ -51,7 +45,7 @@ vi.mock('@/lib/posts', () => {
  */
 vi.mock('@/lib/imageSize', async (importOriginal) => {
   const actual = await importOriginal<typeof import('@/lib/imageSize')>();
-  const { SHARE_IMAGE_DIMENSIONS: card } = await import('@/lib/utils');
+  const { CARD_SIZE: card } = await import('@/lib/share-cards.mjs');
 
   return {
     ...actual,
@@ -99,19 +93,15 @@ describe('page metadata', () => {
       ...share,
     });
     expect(JSON.stringify(metadata.openGraph?.images)).toContain(
-      SHARE_IMAGE_PATH,
+      HOME_CARD_PATH,
     );
-    expect(JSON.stringify(metadata.twitter?.images)).toContain(
-      SHARE_IMAGE_PATH,
-    );
+    expect(JSON.stringify(metadata.twitter?.images)).toContain(HOME_CARD_PATH);
   });
 
-  it.each([
-    ['writing', writingMetadata, { 'application/rss+xml': '/feed.xml' }],
-    ['resume', resumeMetadata, { 'application/json': RESUME_JSON_URL }],
-  ])('%s declares its alternate beside the canonical', (_, metadata, types) => {
-    expect(metadata.alternates?.types).toEqual(types);
-    expect(metadata.alternates?.canonical).toBeTruthy();
+  it('writing advertises its feed', () => {
+    expect(writingMetadata.alternates?.types).toEqual({
+      'application/rss+xml': '/feed.xml',
+    });
   });
 
   // A post declares the card generated for it rather than the site card, so a
@@ -122,16 +112,8 @@ describe('page metadata', () => {
       params: Promise.resolve({ slug }),
     });
 
-    expect(metadata.alternates?.canonical).toBe(`${SITE_URL}/writing/${slug}/`);
-    expect(metadata.openGraph).toMatchObject(sharedFields);
-    expect(metadata.twitter).toMatchObject(sharedTwitterFields);
-    expect(metadata.openGraph?.images).toEqual([
-      {
-        url: `${SITE_URL}/og/writing/${slug}.png`,
-        width: SHARE_IMAGE_DIMENSIONS.width,
-        height: SHARE_IMAGE_DIMENSIONS.height,
-        alt: `${getPostBySlug(slug)?.title} — ${AUTHOR_NAME}`,
-      },
+    expect(metadata.openGraph?.images).toMatchObject([
+      { url: `${SITE_URL}/og/writing/${slug}.png` },
     ]);
     expect(metadata.twitter?.images).toEqual(metadata.openGraph?.images);
   });

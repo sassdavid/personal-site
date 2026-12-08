@@ -31,8 +31,6 @@ export const allRoutes: Route[] = [
     label: 'Resume',
     path: '/resume',
   },
-  // Stays in the nav: `/contact` hides the footer, so from there a non-primary
-  // route would be unreachable.
   {
     label: 'Projects',
     // No entries in src/data/projects.ts yet.
