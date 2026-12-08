@@ -1,12 +1,8 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import {
-  AUTHOR_NAME,
-  SHARE_IMAGE_DIMENSIONS,
-  SHARE_IMAGE_PATH,
-  SITE_URL,
-} from '@/lib/utils';
+import { CARD_SIZE, HOME_CARD_PATH } from '@/lib/share-cards.mjs';
+import { AUTHOR_NAME, SITE_URL } from '@/lib/utils';
 
 /**
  * Post lookup and image measurement are both injected, so these describe how
@@ -49,7 +45,7 @@ vi.mock('@/lib/posts', () => ({
 
 vi.mock('@/lib/imageSize', async (importOriginal) => {
   const actual = await importOriginal<typeof import('@/lib/imageSize')>();
-  const { SHARE_IMAGE_DIMENSIONS: card } = await import('@/lib/utils');
+  const { CARD_SIZE: card } = await import('@/lib/share-cards.mjs');
 
   return {
     ...actual,
@@ -140,8 +136,8 @@ describe('writing post metadata', () => {
     expect(metadata.openGraph?.images).toEqual([
       {
         url: `${SITE_URL}/og/writing/illustrated.png`,
-        width: SHARE_IMAGE_DIMENSIONS.width,
-        height: SHARE_IMAGE_DIMENSIONS.height,
+        width: CARD_SIZE.width,
+        height: CARD_SIZE.height,
         alt: `Illustrated — ${AUTHOR_NAME}`,
       },
     ]);
@@ -163,7 +159,7 @@ describe('writing post metadata', () => {
     expect(metadata.robots).toEqual({ index: false, follow: false });
     expect(metadata.alternates).toBeUndefined();
     expect(metadata.openGraph?.url).toBeUndefined();
-    expect(serialized).toContain(SHARE_IMAGE_PATH);
+    expect(serialized).toContain(HOME_CARD_PATH);
     expect(serialized).not.toContain(`/og/writing/${DRAFT_SLUG}.png`);
   });
 
@@ -226,8 +222,8 @@ describe('writing post structured data', () => {
 
     expect(blogPosting.image).toMatchObject({
       url: `${SITE_URL}/og/writing/plain.png`,
-      width: SHARE_IMAGE_DIMENSIONS.width,
-      height: SHARE_IMAGE_DIMENSIONS.height,
+      width: CARD_SIZE.width,
+      height: CARD_SIZE.height,
     });
   });
 
