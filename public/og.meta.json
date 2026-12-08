@@ -32,8 +32,8 @@
   "renderer": [
     {
       "name": "next",
-      "version": "16.4.6",
-      "integrity": "sha512-QZJiYhaZLJMo2KpkQGQIwvmd79WVsAWeYIU554a8d7zArS3si/IRy3lBNV/rtYhE70oLwdLYhPAXLPx8HwcwtA=="
+      "version": "16.5.0",
+      "integrity": "sha512-L3GsRCRxyxzQS7TSkr/rHY65hUg7v/GdHEhyHuXJ0SSFkCTbL492gk2OUUVZc6+2hIUIdn6WTaFuTH+LogRFNw=="
     },
     {
       "name": "react",
@@ -42,8 +42,8 @@
     },
     {
       "name": "sharp",
-      "version": "0.35.5",
-      "integrity": "sha512-Ywn4OnzGukp7CDMrp08RQ50YKmuwG47brZgIVPTvBaaAfQlRlygrRqSrxdCiL9M+LlzLBiJ68IR1QqvzHyjC7g=="
+      "version": "0.35.6",
+      "integrity": "sha512-6MTx2/BiKtKIqmYG49Rovjaw9pSk/CM8w4Dy6gMCPFKw+ZpK/icwIJQnEGlkIzCR+HS4arUBzxNM6sE9CgNyeA=="
     }
   ],
   "profile": {
@@ -62,7 +62,7 @@
     "accent": "#36559a",
     "hairline": "rgba(35, 39, 46, 0.14)"
   },
-  "generatorDigest": "ee61d15055800c77063cda72bef0dc0b3e9a8747c10a0405797f30349cc24432",
+  "generatorDigest": "f15bb4175c52d7af34bc8ef4c917ef708385f94b18a5d0ed32738a84014a074a",
   "imageDigest": "ac21aab2f82e1de7067b78cc6fce760d761f25536f7f69a19f242437a45224ba",
   "posts": []
 }
