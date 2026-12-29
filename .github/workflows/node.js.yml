@@ -43,11 +43,14 @@ jobs:
         uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
         with:
           experimental: true
-          # mise-action defaults this to the job token and exports it as
-          # MISE_GITHUB_TOKEN to every later step, which would hand it to npm
-          # install scripts and the build. Node comes from nodejs.org, so mise
-          # needs no token here.
+          # mise-action defaults this to the job token. Node comes from
+          # nodejs.org, so mise needs no token here.
           github_token: ''
+
+      # Every job installs the Node that mise.lock records. This names the fix
+      # when mise.toml changed without it.
+      - name: Check mise.lock matches mise.toml
+        run: mise lock --check
 
       - name: Install dependencies
         run: npm ci
@@ -114,9 +117,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # The oldest major package.json engines allows (at its newest release,
-        # not the declared floor), and the version mise.toml pins for
-        # development and the rest of CI.
+        # The oldest major package.json engines allows (at the release
+        # mise.lock records, not the declared floor), and the version mise.toml
+        # pins for development and the rest of CI.
         node-version: [24, 26]
         os: [ubuntu-latest, windows-latest, macos-latest]
         exclude:
@@ -134,11 +137,15 @@ jobs:
         with:
           persist-credentials: false
 
+      # mise.lock holds an entry for every version in the matrix, so
+      # MISE_NODE_VERSION picks one of them. The default cache key does not see
+      # that variable, and the legs would share one cache.
       - name: Setup Node.js ${{ matrix.node-version }}
         uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
         with:
           experimental: true
           github_token: ''
+          cache_key: '{{default}}-node${{ matrix.node-version }}'
 
       - name: Install dependencies
         run: npm ci

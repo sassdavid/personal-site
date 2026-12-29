@@ -16,8 +16,8 @@
     "renderer": [
       {
         "name": "next",
-        "version": "16.5.0",
-        "integrity": "sha512-L3GsRCRxyxzQS7TSkr/rHY65hUg7v/GdHEhyHuXJ0SSFkCTbL492gk2OUUVZc6+2hIUIdn6WTaFuTH+LogRFNw=="
+        "version": "16.5.3",
+        "integrity": "sha512-B70cRnJcU6bYtTNOp3dA2kQypTQ1hLvqUvKqK/nsuRDXOj6dMpsC3KLk2AFCE3ZAM22/9ZRRbnOkuonQN4k1tA=="
       },
       {
         "name": "react",
@@ -31,14 +31,14 @@
       }
     ]
   },
-  "generatorDigest": "ca0071622b1ee618766683e799f989c72d0096f949b81a5f5cc99d5f2d45542c",
+  "generatorDigest": "454a1a39def35dd0c33a1b24096c70065901282438bcc6839b60e9eb3d9493aa",
   "files": {
-    "app/favicon.ico": "e405d523836b75d60746229b17fd762559b8d8cd10ad70c0ecf70f2b7cca1d85",
-    "app/icon.png": "27ba395e1b943efcc9fd3c5a99f740e855243630b94b4e7af110fa72992ef0c9",
-    "app/apple-icon.png": "e835e77a45360326cdacb253509650c03f4c4c3aa6e746b7e42cdce8936c1693",
-    "public/images/icons/icon-192.png": "9648591bf812683da64e35a6e07f1d8ffd46c8d00906dce5a20731bf45a905c5",
-    "public/images/icons/icon-512.png": "7bbc0d8a96704d6cf8a133be240c85bc1b95517df1e71c45645916cd36db4e28",
-    "public/images/icons/icon-maskable-512.png": "50211e9bce1031e3e1363250eef851306c87adbfc4898e944767a6960320caa7",
+    "app/favicon.ico": "2f6b9465b60baed608c61108c4aa52e94ae3ad4a14bf910acb2fd8cbfbbd0c71",
+    "app/icon.png": "05f7bbe9ab35201fe809bdef4a7574f8c43165a55f093bb2ef9f0faa400cb069",
+    "app/apple-icon.png": "ce15573b4a96fbdcf8a06884d13f2242e856f417040ab6bbec0e5ba85b026a84",
+    "public/images/icons/icon-192.png": "19ddff9a815f129a30806bd1d092a5359aa3cfc112e15d64226111f10081beae",
+    "public/images/icons/icon-512.png": "64452485bac67cb6c13f826e9cff8314b826e2321ec979bac7570d876b1d3909",
+    "public/images/icons/icon-maskable-512.png": "07fd91aaaa00e6eba18a17c442a1ceb004b4f49ae08e832032814c8d92b27eae",
     "app/manifest.json": "4b6eb8cd80eabce7500edeec3b34b86f10600b7ff25c669a7d9d1ce47904e803"
   }
 }

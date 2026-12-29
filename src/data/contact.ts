@@ -1,12 +1,7 @@
 import profile from './profile.json';
 
 export type ContactId =
-  | 'linkedin'
-  | 'github'
-  | 'x'
-  | 'instagram'
-  | 'facebook'
-  | 'email';
+  'linkedin' | 'github' | 'x' | 'instagram' | 'facebook' | 'email';
 
 interface ContactItem {
   id: ContactId;

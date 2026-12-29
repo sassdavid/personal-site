@@ -68,14 +68,15 @@ describe.each(workflows)('$name credential boundaries', ({ workflow }) => {
   });
 
   // Fork: CI sets up Node with mise-action, whose github_token input defaults
-  // to the job token and is exported as MISE_GITHUB_TOKEN to every later step
-  // — npm install scripts and the build included. Only an explicit empty
-  // value suppresses that export.
-  it('keeps mise-action from exporting the job token', () => {
+  // to the job token. Releases before v5.1.1 also exported it to every later
+  // step, npm install scripts and the build included. Node needs no token, so
+  // the action gets none, whatever a release does with it.
+  it('gives mise-action no job token', () => {
     for (const job of Object.values(workflow.jobs)) {
       for (const step of job.steps ?? []) {
         if (step.uses?.startsWith('jdx/mise-action@')) {
           expect(step.with?.github_token).toBe('');
+          expect(step.with).not.toHaveProperty('persist_github_token');
         }
       }
     }

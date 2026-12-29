@@ -118,13 +118,13 @@ CI runs a few more checks on the built site. The
 ### With mise
 
 ```bash
-mise run check  # Full quality gate: types, lint, format, tests
+mise run check             # Full quality gate: types, lint, format, tests
+mise run test-oldest-node  # The tests on Node 24, the oldest supported major
 ```
 
-Tasks are short aliases over the `npm` scripts above — `mise r b` to build,
-`mise r t` to test, `mise r d` for the dev server, `mise r f` to format.
-Anything not aliased is just its `npm run` equivalent; `mise tasks` lists the
-current set.
+Everything else is an `npm run` script; `mise tasks` lists the current set.
+[`mise.lock`](./mise.lock) records the exact Node releases that `mise install`
+and CI use. `mise lock --bump` moves them to the newest ones.
 
 ## Deploy
 

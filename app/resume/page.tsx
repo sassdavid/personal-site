@@ -21,7 +21,7 @@ import { AUTHOR_NAME, SITE_URL } from '@/lib/utils';
 
 const resumeMetadata = createPageMetadata({
   title: 'Resume',
-  description: `${AUTHOR_NAME}'s Resume. Currently at Loxon.`,
+  description: `${AUTHOR_NAME}'s resume. Currently at Loxon.`,
   path: '/resume/',
 });
 

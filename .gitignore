@@ -38,6 +38,3 @@ Thumbs.db
 
 # Local browser-automation output
 .playwright-mcp/
-
-# mise generates this locally; it must not be committed — see AGENTS.md
-mise.lock
