@@ -11,6 +11,14 @@ run = [
   "npm test",
 ]
 
+# Declaring Node 24 here is also what puts it in mise.lock, which the Node 24
+# build in CI installs from. See AGENTS.md before removing this task.
+[tasks.test-oldest-node]
+alias = "ton"
+description = "Run the tests on the oldest Node major package.json allows"
+tools.node = "24"
+run = "npm test"
+
 [tasks.clean]
 alias = "c"
 description = "Clean all cache, build artifacts, and node_modules"
