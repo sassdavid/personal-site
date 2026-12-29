@@ -259,6 +259,28 @@ describe('writing post structured data', () => {
     ).toBe(published === modified ? undefined : modified);
   });
 
+  // A reader sees the revision the metadata claims, and no second date on a
+  // post never revised.
+  it.each([
+    ['revised', '2026-01-10', '2026-03-02'],
+    ['unrevised', '2026-01-09', undefined],
+  ])(
+    'shows the dates of the %s post in its header',
+    async (slug, date, updated) => {
+      state.posts = { [slug]: post(slug, { date, updated }) };
+
+      const [header] = renderToStaticMarkup(
+        await PostPage({ params: Promise.resolve({ slug }) }),
+      ).match(/<header[\s\S]*?<\/header>/) ?? [''];
+
+      expect(
+        [...header.matchAll(/<time dateTime="([^"]+)"/gi)].map(
+          ([, day]) => day,
+        ),
+      ).toEqual(updated ? [date, updated] : [date]);
+    },
+  );
+
   it('renders a draft in development when its private images are absent', async () => {
     vi.stubEnv('NODE_ENV', 'development');
     state.posts = {
